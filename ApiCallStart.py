@@ -6,7 +6,7 @@ CloudType 정책 변경(2026-11 말~12월)으로
 그래서 콘솔에서 발급한 API 키로, ctype CLI 와 같은 경로만 사용한다.
   - 목록: GET /project/{scope}/{project}/stage/{stage}/deployment  (각 항목의 stat.status)
   - 상태: GET .../deployment/{name}/stat                           (목록에 stat 이 없을 때)
-  - 시작: PUT .../deployment/{name}/start
+  - 시작: PUT .../deployment/{name}  (`ctype deploy` 와 같은 재배포. /start 는 API 키로 403)
 """
 import os
 import sys
@@ -68,11 +68,12 @@ def get_status(session, scope, project, name, deployment):
 
 
 def start_deployment(session, scope, project, name):
-    response = session.put(f"{stage_path(scope, project)}/deployment/{name}/start", timeout=TIMEOUT)
+    # API 키로는 /start 가 막혀 있어(403) `ctype deploy` 와 같은 재배포로 다시 띄운다.
+    response = session.put(f"{stage_path(scope, project)}/deployment/{name}", json={}, timeout=TIMEOUT)
     if response.status_code in (200, 201, 202, 204):
-        print(f"[{scope}/{project}] {name} 시작 요청 성공")
+        print(f"[{scope}/{project}] {name} 재배포(시작) 요청 성공")
         return True
-    print(f"[{scope}/{project}] {name} 시작 실패: {describe_error(response)}")
+    print(f"[{scope}/{project}] {name} 재배포(시작) 실패: {describe_error(response)}")
     return False
 
 

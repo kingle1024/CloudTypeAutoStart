@@ -24,6 +24,5 @@ jobs:
 
       - name: Run script
         env:
-          EMAIL: ${{ secrets.EMAIL }}  # GitHub Secrets에서 이메일 가져오기
-          PASSWORD: ${{ secrets.PASSWORD }}  # GitHub Secrets에서 비밀번호 가져오기
+          CLOUDTYPE_API_KEY: ${{ secrets.CLOUDTYPE_API_KEY }}  # CloudType 콘솔에서 발급한 API 키
         run: python ApiCallStart.py  # Python 스크립트 실행

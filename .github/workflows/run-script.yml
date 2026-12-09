@@ -3,7 +3,8 @@ name: Run Python script
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 * * * *'
+    # 정각(0분)은 GitHub 예약 실행이 몰려 하루 1~4회만 실행됐다. 정각을 피해 10분 간격으로 시도한다.
+    - cron: '5-55/10 * * * *'
 
 jobs:
   run:

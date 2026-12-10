@@ -8,14 +8,11 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 
-if os.getenv('ENV') == 'local':
-    # 로컬 환경 변수 직접 설정
-    EMAIL = 'backend1024@naver.com'  # 로컬 이메일
-    PASSWORD = 'djawldyd12!'  # 로컬 비밀번호
-else:
-    EMAIL = os.getenv('EMAIL')  # 프로덕션 환경에서 환경 변수 가져오기
-    PASSWORD = os.getenv('PASSWORD')
-print(EMAIL +" | " + PASSWORD)
+# 자격증명은 코드에 넣지 않는다. 로컬에서도 환경 변수 EMAIL / PASSWORD 로 넘긴다.
+EMAIL = os.getenv('EMAIL')
+PASSWORD = os.getenv('PASSWORD')
+if not EMAIL or not PASSWORD:
+    raise SystemExit('EMAIL / PASSWORD 환경 변수가 필요합니다.')
 
 # 헤드리스 옵션 설정
 chrome_options = Options()
